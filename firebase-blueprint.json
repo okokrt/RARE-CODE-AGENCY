@@ -1,0 +1,55 @@
+{
+  "entities": {
+    "websiteConfig": {
+      "title": "Website Configuration",
+      "description": "Stores published and draft website configuration including services, pricing, categories, portfolio, FAQs, testimonials, SEO, contact info",
+      "type": "document",
+      "path": "configs/{configType}",
+      "fields": {
+        "hero": { "type": "map", "description": "Homepage hero content" },
+        "services": { "type": "array", "description": "Services list with prices and details" },
+        "categories": { "type": "array", "description": "Service categories" },
+        "packages": { "type": "array", "description": "Pricing package plans" },
+        "testimonials": { "type": "array", "description": "Client reviews" },
+        "faqs": { "type": "array", "description": "FAQ items" },
+        "portfolio": { "type": "array", "description": "Case studies and portfolio items" },
+        "contact": { "type": "map", "description": "Contact info and company details" },
+        "seo": { "type": "map", "description": "SEO settings" },
+        "formConfig": { "type": "map", "description": "Wizard and form options" },
+        "theme": { "type": "map", "description": "Color theme and logo settings" },
+        "buttons": { "type": "array", "description": "Custom CTA buttons" },
+        "updatedAt": { "type": "string", "description": "Timestamp of last update" }
+      }
+    },
+    "enquiry": {
+      "title": "Customer Enquiry",
+      "description": "Form submissions, callback requests, and lead enquiries",
+      "type": "document",
+      "path": "enquiries/{enquiryId}",
+      "fields": {
+        "name": { "type": "string", "description": "Client name" },
+        "phone": { "type": "string", "description": "Contact phone" },
+        "email": { "type": "string", "description": "Email address" },
+        "category": { "type": "string", "description": "Selected category" },
+        "budget": { "type": "string", "description": "Project budget" },
+        "timeline": { "type": "string", "description": "Project timeline" },
+        "notes": { "type": "string", "description": "Additional notes" },
+        "source": { "type": "string", "description": "Submission source" },
+        "status": { "type": "string", "description": "Enquiry status" },
+        "createdAt": { "type": "string", "description": "Submission time" }
+      }
+    }
+  },
+  "securityRules": {
+    "configs/{configType}": {
+      "read": "true",
+      "write": "true"
+    },
+    "enquiries/{enquiryId}": {
+      "create": "true",
+      "read": "true",
+      "update": "true",
+      "delete": "true"
+    }
+  }
+}

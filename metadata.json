@@ -1,0 +1,6 @@
+{
+  "name": "Rare Code Agency",
+  "description": "Premium futuristic software development agency specializing in custom websites, web applications, mobile apps, and enterprise AI software.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
