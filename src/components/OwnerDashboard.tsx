@@ -56,20 +56,32 @@ export const OwnerDashboard: React.FC = () => {
     setTimeout(() => setPublishNotification(null), 3500);
   };
 
-  const handlePublish = () => {
-    publishChanges();
-    showToast('🚀 Changes Published Successfully! All visitors see updated content.');
+  const handlePublish = async () => {
+    try {
+      await publishChanges();
+      showToast('🚀 Changes Saved & Published Permanently! All visitors on every device see updated content immediately.');
+    } catch (err: any) {
+      showToast(`❌ Publish Failed: ${err?.message || 'Database error'}`);
+    }
   };
 
-  const handleSave = () => {
-    saveDraft();
-    showToast('💾 Working Draft Saved to Local Storage.');
+  const handleSave = async () => {
+    try {
+      await saveDraft();
+      showToast('💾 All Changes Saved Permanently to Database!');
+    } catch (err: any) {
+      showToast(`❌ Save Failed: ${err?.message || 'Database error'}`);
+    }
   };
 
-  const handleDiscard = () => {
-    if (window.confirm('Discard all un-published changes and restore from live version?')) {
-      discardDraft();
-      showToast('🔄 Draft Reset to Last Published Version.');
+  const handleDiscard = async () => {
+    if (window.confirm('Discard current edits and reload from last published version?')) {
+      try {
+        await discardDraft();
+        showToast('🔄 Restored from Live Database Version.');
+      } catch (err: any) {
+        showToast(`❌ Discard Failed: ${err?.message || 'Database error'}`);
+      }
     }
   };
 
@@ -88,7 +100,15 @@ export const OwnerDashboard: React.FC = () => {
       <header className="shrink-0 bg-[#0a0a0e] border-b border-white/10 px-4 sm:px-8 py-4 flex flex-wrap items-center justify-between gap-4 sticky top-0 z-10 shadow-lg">
         <div className="flex items-center gap-3">
           <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#00F0FF]/50 p-0.5 bg-black flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)] shrink-0">
-            <img src={draftData.theme?.logoUrl || LOGO_URL} alt="Rare Code Agency Logo" className="w-full h-full object-contain rounded-lg bg-black" />
+            <img 
+              src={draftData.theme?.logoUrl || LOGO_URL} 
+              alt="Rare Code Agency Logo" 
+              className="w-full h-full object-contain rounded-lg bg-black"
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = LOGO_URL;
+              }}
+            />
           </div>
           <div>
             <div className="text-sm font-black uppercase tracking-tight flex items-center gap-2">
@@ -1024,16 +1044,42 @@ export const OwnerDashboard: React.FC = () => {
                 </div>
 
                 <div className="col-span-2">
-                  <label className="block text-xs font-mono text-gray-400 mb-1">Agency Logo URL</label>
-                  <input
-                    type="text"
-                    value={draftData.theme.logoUrl}
-                    onChange={(e) => {
-                      const val = e.target.value;
-                      updateDraft(prev => ({ ...prev, theme: { ...prev.theme, logoUrl: val } }));
-                    }}
-                    className="w-full p-3 bg-white/5 border border-white/15 rounded-xl text-xs text-white"
-                  />
+                  <div className="flex items-center justify-between mb-1">
+                    <label className="block text-xs font-mono text-gray-400">Agency Logo URL</label>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        updateDraft(prev => ({ ...prev, theme: { ...prev.theme, logoUrl: LOGO_URL } }));
+                        showToast('Reset to official Rare Code Agency logo');
+                      }}
+                      className="text-[10px] text-[#00F0FF] underline hover:text-white transition-colors"
+                    >
+                      Reset to Official Logo
+                    </button>
+                  </div>
+                  <div className="flex gap-3 items-center">
+                    <input
+                      type="text"
+                      value={draftData.theme.logoUrl}
+                      onChange={(e) => {
+                        const val = e.target.value;
+                        updateDraft(prev => ({ ...prev, theme: { ...prev.theme, logoUrl: val } }));
+                      }}
+                      className="flex-1 p-3 bg-white/5 border border-white/15 rounded-xl text-xs text-white"
+                      placeholder="Enter logo image URL..."
+                    />
+                    <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#00F0FF]/50 p-0.5 bg-black flex items-center justify-center shrink-0">
+                      <img
+                        src={draftData.theme?.logoUrl || LOGO_URL}
+                        alt="Logo Preview"
+                        className="w-full h-full object-contain rounded-lg"
+                        referrerPolicy="no-referrer"
+                        onError={(e) => {
+                          (e.currentTarget as HTMLImageElement).src = LOGO_URL;
+                        }}
+                      />
+                    </div>
+                  </div>
                 </div>
               </div>
             </div>

@@ -109,7 +109,15 @@ export const Footer: React.FC<FooterProps> = ({
           <div className="lg:col-span-2 space-y-4">
             <div className="flex items-center gap-3">
               <div className="w-12 h-12 rounded-xl overflow-hidden border border-cyan-400/50 p-0.5 bg-black flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.3)] shrink-0">
-                <img src={data.theme.logoUrl || LOGO_URL} alt="Rare Code Agency Logo" className="w-full h-full object-contain bg-black rounded-lg" />
+                <img 
+                  src={data.theme?.logoUrl || LOGO_URL} 
+                  alt="Rare Code Agency Logo" 
+                  className="w-full h-full object-contain bg-black rounded-lg"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = LOGO_URL;
+                  }}
+                />
               </div>
               <div>
                 <div className="text-lg font-black tracking-wider text-white">{contact.companyName.toUpperCase()}</div>

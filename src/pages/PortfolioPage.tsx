@@ -49,6 +49,10 @@ export const PortfolioPage: React.FC<PortfolioPageProps> = ({
                   src={item.image}
                   alt={item.title}
                   className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                  referrerPolicy="no-referrer"
+                  onError={(e) => {
+                    (e.currentTarget as HTMLImageElement).src = 'https://picsum.photos/seed/portfolio/800/600';
+                  }}
                 />
                 <div className="absolute inset-0 bg-gradient-to-t from-[#050b14] via-transparent to-transparent" />
                 <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-black/80 text-cyan-300 border border-cyan-500/30">

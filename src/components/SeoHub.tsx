@@ -1,8 +1,10 @@
 import React, { useState } from 'react';
 import { Search, Globe, Code2, Copy, CheckCircle2, Download, FileCode, Check } from 'lucide-react';
-import { FAQ_ITEMS } from '../data/agencyData';
+import { useOwner } from '../context/OwnerContext';
 
 export const SeoHub: React.FC = () => {
+  const { data } = useOwner();
+  const faqs = data.faqs || [];
   const [copiedIndex, setCopiedIndex] = useState<string | null>(null);
 
   const handleCopy = (key: string, text: string) => {
@@ -61,7 +63,7 @@ export const SeoHub: React.FC = () => {
   const faqSchema = {
     "@context": "https://schema.org",
     "@type": "FAQPage",
-    "mainEntity": FAQ_ITEMS.map((item) => ({
+    "mainEntity": faqs.map((item) => ({
       "@type": "Question",
       "name": item.question,
       "acceptedAnswer": {

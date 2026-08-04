@@ -39,9 +39,13 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-[#00F0FF]/50 p-0.5 bg-black flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)] group-hover:scale-105 transition-transform duration-300 shrink-0">
             <img 
               src={data.theme?.logoUrl || LOGO_URL} 
-              alt={`${contact.companyName} Logo`} 
+              alt="Rare Code Agency Logo" 
               className="w-full h-full object-contain bg-black rounded-lg"
               loading="eager"
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = LOGO_URL;
+              }}
             />
           </div>
           <div>
@@ -197,6 +201,29 @@ export const Navbar: React.FC<NavbarProps> = ({
       {/* Mobile Navigation Drawer */}
       {mobileMenuOpen && (
         <div className="lg:hidden border-b border-white/10 bg-[#050505]/95 backdrop-blur-2xl px-4 py-6 space-y-4 animate-fadeIn">
+          {/* Mobile Drawer Logo Brand Header */}
+          <div className="flex items-center gap-3 p-3 bg-black/60 border border-[#00F0FF]/30 rounded-xl mb-2">
+            <div className="w-9 h-9 rounded-lg border border-[#00F0FF]/50 p-0.5 bg-black flex items-center justify-center shrink-0">
+              <img
+                src={data.theme?.logoUrl || LOGO_URL}
+                alt="Rare Code Agency Logo"
+                className="w-full h-full object-contain bg-black rounded"
+                referrerPolicy="no-referrer"
+                onError={(e) => {
+                  (e.currentTarget as HTMLImageElement).src = LOGO_URL;
+                }}
+              />
+            </div>
+            <div>
+              <div className="text-sm font-extrabold text-white tracking-tight uppercase">
+                {contact.companyName || 'RARE CODE'}<span className="text-[#00F0FF]">.</span>
+              </div>
+              <div className="text-[9px] font-mono text-cyan-400 uppercase tracking-wider">
+                Software & Web Development
+              </div>
+            </div>
+          </div>
+
           <div className="grid grid-cols-2 gap-2">
             <button
               onClick={() => handleNavClick('home')}

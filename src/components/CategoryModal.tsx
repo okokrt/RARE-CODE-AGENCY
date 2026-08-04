@@ -1,5 +1,5 @@
 import React, { useState, useMemo } from 'react';
-import { ALL_SERVICES } from '../data/servicesData';
+import { useOwner } from '../context/OwnerContext';
 import { ServiceItem, ServiceCategoryGroup } from '../types';
 import { Search, X, Sparkles, ChevronRight, Layers, CheckCircle2, ArrowRight } from 'lucide-react';
 
@@ -28,11 +28,13 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
   onClose,
   onSelectService
 }) => {
+  const { data } = useOwner();
+  const services = data.services || [];
   const [selectedGroup, setSelectedGroup] = useState<ServiceCategoryGroup>('All');
   const [searchQuery, setSearchQuery] = useState('');
 
   const filteredServices = useMemo(() => {
-    return ALL_SERVICES.filter((service) => {
+    return services.filter((service) => {
       const matchesGroup = selectedGroup === 'All' || service.categoryGroup === selectedGroup;
       const matchesSearch =
         service.title.toLowerCase().includes(searchQuery.toLowerCase()) ||
@@ -40,7 +42,7 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
         service.popularFeatures.some((f) => f.toLowerCase().includes(searchQuery.toLowerCase()));
       return matchesGroup && matchesSearch;
     });
-  }, [selectedGroup, searchQuery]);
+  }, [services, selectedGroup, searchQuery]);
 
   if (!isOpen) return null;
 
@@ -185,7 +187,9 @@ export const CategoryModal: React.FC<CategoryModalProps> = ({
           </div>
           <button
             onClick={() => {
-              onSelectService(ALL_SERVICES[ALL_SERVICES.length - 1]); // Custom App
+              if (services.length > 0) {
+                onSelectService(services[services.length - 1]);
+              }
               onClose();
             }}
             className="w-full sm:w-auto px-4 py-2 bg-gradient-to-r from-cyan-500 to-blue-600 text-white font-bold rounded-lg hover:opacity-90 transition-opacity"

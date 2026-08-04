@@ -60,7 +60,15 @@ export const HomePage: React.FC<HomePageProps> = ({
           
           {/* Diamond Badge */}
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/80 border border-[#00F0FF]/40 text-[#00F0FF] text-xs font-mono tracking-widest uppercase shadow-[0_0_20px_rgba(0,240,255,0.25)]">
-            <img src={data.theme?.logoUrl || LOGO_URL} alt="Logo" className="w-5 h-5 rounded-md object-contain bg-black border border-[#00F0FF]/30" />
+            <img 
+              src={data.theme?.logoUrl || LOGO_URL} 
+              alt="Rare Code Agency Logo" 
+              className="w-5 h-5 rounded-md object-contain bg-black border border-[#00F0FF]/30"
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = LOGO_URL;
+              }}
+            />
             <span>{data.contact.companyName.toUpperCase()} • HIGH-PRECISION SOFTWARE ENGINEERING</span>
           </div>
 
@@ -322,6 +330,10 @@ export const HomePage: React.FC<HomePageProps> = ({
                     src={item.image}
                     alt={item.title}
                     className="w-full h-full object-cover group-hover:scale-105 transition-transform duration-500"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = 'https://picsum.photos/seed/portfolio/800/600';
+                    }}
                   />
                   <div className="absolute inset-0 bg-gradient-to-t from-[#050b14] via-transparent to-transparent" />
                   <span className="absolute top-3 left-3 px-2.5 py-1 rounded-md text-[10px] font-mono font-bold bg-black/80 text-cyan-300 border border-cyan-500/30">
@@ -419,7 +431,15 @@ export const HomePage: React.FC<HomePageProps> = ({
 
               <div className="pt-4 border-t border-cyan-500/15 flex items-center justify-between">
                 <div className="flex items-center gap-3">
-                  <img src={t.avatarUrl} alt={t.clientName} className="w-10 h-10 rounded-full object-cover border border-cyan-400" />
+                  <img 
+                    src={t.avatarUrl} 
+                    alt={t.clientName} 
+                    className="w-10 h-10 rounded-full object-cover border border-cyan-400"
+                    referrerPolicy="no-referrer"
+                    onError={(e) => {
+                      (e.currentTarget as HTMLImageElement).src = `https://api.dicebear.com/7.x/avataaars/svg?seed=${encodeURIComponent(t.clientName)}`;
+                    }}
+                  />
                   <div>
                     <div className="text-xs font-bold text-white">{t.clientName}</div>
                     <div className="text-[10px] text-gray-400">{t.roleAndCompany} ({t.location})</div>

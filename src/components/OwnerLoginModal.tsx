@@ -51,6 +51,10 @@ export const OwnerLoginModal: React.FC = () => {
               src={data.theme?.logoUrl || LOGO_URL} 
               alt="Rare Code Agency Logo" 
               className="w-full h-full object-contain bg-black rounded-xl"
+              referrerPolicy="no-referrer"
+              onError={(e) => {
+                (e.currentTarget as HTMLImageElement).src = LOGO_URL;
+              }}
             />
           </div>
 

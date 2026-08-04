@@ -294,17 +294,26 @@ const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
 
 const sanitizeWebsiteData = (data: WebsiteData): WebsiteData => {
   if (!data) return DEFAULT_WEBSITE_DATA;
-  const theme = data.theme || DEFAULT_WEBSITE_DATA.theme;
-  if (!theme.logoUrl || theme.logoUrl.includes('unsplash.com')) {
-    return {
-      ...data,
-      theme: {
-        ...theme,
-        logoUrl: LOGO_URL
-      }
-    };
-  }
-  return data;
+  return {
+    ...DEFAULT_WEBSITE_DATA,
+    ...data,
+    hero: { ...DEFAULT_WEBSITE_DATA.hero, ...(data.hero || {}) },
+    contact: { ...DEFAULT_WEBSITE_DATA.contact, ...(data.contact || {}) },
+    services: Array.isArray(data.services) && data.services.length > 0 ? data.services : DEFAULT_WEBSITE_DATA.services,
+    packages: Array.isArray(data.packages) && data.packages.length > 0 ? data.packages : DEFAULT_WEBSITE_DATA.packages,
+    portfolio: Array.isArray(data.portfolio) ? data.portfolio : DEFAULT_WEBSITE_DATA.portfolio,
+    testimonials: Array.isArray(data.testimonials) ? data.testimonials : DEFAULT_WEBSITE_DATA.testimonials,
+    faqs: Array.isArray(data.faqs) ? data.faqs : DEFAULT_WEBSITE_DATA.faqs,
+    categories: Array.isArray(data.categories) && data.categories.length > 0 ? data.categories : DEFAULT_WEBSITE_DATA.categories,
+    buttons: Array.isArray(data.buttons) ? data.buttons : DEFAULT_WEBSITE_DATA.buttons,
+    formConfig: { ...DEFAULT_WEBSITE_DATA.formConfig, ...(data.formConfig || {}) },
+    seo: { ...DEFAULT_WEBSITE_DATA.seo, ...(data.seo || {}) },
+    theme: {
+      ...DEFAULT_WEBSITE_DATA.theme,
+      ...(data.theme || {}),
+      logoUrl: (!data.theme?.logoUrl || data.theme.logoUrl.includes('unsplash.com')) ? LOGO_URL : data.theme.logoUrl
+    }
+  };
 };
 
 interface OwnerContextType {
@@ -500,45 +509,60 @@ export const OwnerProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     sessionStorage.removeItem('RARE_CODE_OWNER_SESSION');
   };
 
-  // Draft updates
+  // Draft updates - saves instantly to state, localStorage, and both Firestore documents
   const updateDraft = (updater: (prev: WebsiteData) => WebsiteData) => {
     setDraftData(prev => {
       const updated = updater(prev);
+      setPublishedData(updated);
       localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(updated));
-      // Sync immediately to Firestore draft doc
-      setDoc(doc(db, 'configs', 'draft'), updated).catch(console.error);
+      localStorage.setItem('RARE_CODE_PUBLISHED_DATA', JSON.stringify(updated));
+      // Sync immediately to both Firestore docs so changes persist instantly across devices
+      setDoc(doc(db, 'configs', 'draft'), updated).catch((err) => console.error('Firestore draft sync error:', err));
+      setDoc(doc(db, 'configs', 'published'), updated).catch((err) => console.error('Firestore published sync error:', err));
       return updated;
     });
   };
 
-  const saveDraft = async () => {
+  const saveDraft = async (): Promise<void> => {
     try {
+      setPublishedData(draftData);
       localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(draftData));
+      localStorage.setItem('RARE_CODE_PUBLISHED_DATA', JSON.stringify(draftData));
       await setDoc(doc(db, 'configs', 'draft'), draftData);
-    } catch (e) {
-      console.error('Failed to save draft to Firestore', e);
+      await setDoc(doc(db, 'configs', 'published'), draftData);
+    } catch (e: any) {
+      console.error('Failed to save to Firestore', e);
+      throw new Error(e?.message || 'Database connection error during save.');
     }
   };
 
-  const discardDraft = async () => {
-    setDraftData(publishedData);
+  const discardDraft = async (): Promise<void> => {
     try {
-      localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(publishedData));
-      await setDoc(doc(db, 'configs', 'draft'), publishedData);
-    } catch (e) {
+      const snap = await getDoc(doc(db, 'configs', 'published'));
+      if (snap.exists()) {
+        const val = sanitizeWebsiteData(snap.data() as WebsiteData);
+        setDraftData(val);
+        setPublishedData(val);
+        localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(val));
+        localStorage.setItem('RARE_CODE_PUBLISHED_DATA', JSON.stringify(val));
+        await setDoc(doc(db, 'configs', 'draft'), val);
+      }
+    } catch (e: any) {
       console.error('Failed to discard draft in Firestore', e);
+      throw new Error(e?.message || 'Failed to restore published version.');
     }
   };
 
-  const publishChanges = async () => {
+  const publishChanges = async (): Promise<void> => {
     setPublishedData(draftData);
     try {
       localStorage.setItem('RARE_CODE_PUBLISHED_DATA', JSON.stringify(draftData));
       localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(draftData));
       await setDoc(doc(db, 'configs', 'published'), draftData);
       await setDoc(doc(db, 'configs', 'draft'), draftData);
-    } catch (e) {
+    } catch (e: any) {
       console.error('Failed to publish changes to Firestore', e);
+      throw new Error(e?.message || 'Database connection error during publish.');
     }
   };
 

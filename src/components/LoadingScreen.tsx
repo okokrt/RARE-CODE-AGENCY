@@ -41,8 +41,12 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         <div className="relative w-full h-full rounded-2xl border-2 border-cyan-400 p-1 bg-black shadow-[0_0_30px_rgba(0,240,255,0.4)] flex items-center justify-center overflow-hidden">
           <img 
             src={LOGO_URL} 
-            alt="Rare Code Agency Diamond Logo" 
+            alt="Rare Code Agency Logo" 
             className="w-full h-full object-contain rounded-xl bg-black animate-pulse"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = '/logo.jpg';
+            }}
           />
         </div>
       </div>

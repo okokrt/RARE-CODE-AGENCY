@@ -26,6 +26,10 @@ export const PortfolioModal: React.FC<PortfolioModalProps> = ({
             src={item.image}
             alt={item.title}
             className="w-full h-full object-cover"
+            referrerPolicy="no-referrer"
+            onError={(e) => {
+              (e.currentTarget as HTMLImageElement).src = 'https://picsum.photos/seed/portfolio/800/600';
+            }}
           />
           <div className="absolute inset-0 bg-gradient-to-t from-[#050b14] via-[#050b14]/50 to-transparent" />
           

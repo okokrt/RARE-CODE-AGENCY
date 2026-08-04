@@ -19,9 +19,11 @@ import { SeoHub } from './components/SeoHub';
 import { PricingCalculator } from './components/PricingCalculator';
 
 import { ServiceItem, PortfolioItem } from './types';
-import { ALL_SERVICES } from './data/servicesData';
+import { useOwner } from './context/OwnerContext';
 
 export default function App() {
+  const { data } = useOwner();
+  const services = data.services || [];
   const [isLoading, setIsLoading] = useState(true);
   const [activeTab, setActiveTab] = useState<'home' | 'services' | 'seo' | 'pricing' | 'portfolio'>('home');
 
@@ -35,7 +37,7 @@ export default function App() {
 
   const handleOpenWizard = (serviceTitle?: string) => {
     if (serviceTitle) {
-      const found = ALL_SERVICES.find((s) => s.title.toLowerCase() === serviceTitle.toLowerCase());
+      const found = services.find((s) => s.title.toLowerCase() === serviceTitle.toLowerCase());
       if (found) {
         setPrefilledService(found);
       } else {
