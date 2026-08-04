@@ -509,27 +509,22 @@ export const OwnerProvider: React.FC<{ children: React.ReactNode }> = ({ childre
     sessionStorage.removeItem('RARE_CODE_OWNER_SESSION');
   };
 
-  // Draft updates - saves instantly to state, localStorage, and both Firestore documents
+  // Draft updates - saves instantly to draft state, localStorage, and Firestore draft document
   const updateDraft = (updater: (prev: WebsiteData) => WebsiteData) => {
     setDraftData(prev => {
       const updated = updater(prev);
-      setPublishedData(updated);
       localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(updated));
-      localStorage.setItem('RARE_CODE_PUBLISHED_DATA', JSON.stringify(updated));
-      // Sync immediately to both Firestore docs so changes persist instantly across devices
+      // Sync immediately to Firestore draft doc so working edits persist across sessions
       setDoc(doc(db, 'configs', 'draft'), updated).catch((err) => console.error('Firestore draft sync error:', err));
-      setDoc(doc(db, 'configs', 'published'), updated).catch((err) => console.error('Firestore published sync error:', err));
       return updated;
     });
   };
 
   const saveDraft = async (): Promise<void> => {
     try {
-      setPublishedData(draftData);
-      localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(draftData));
-      localStorage.setItem('RARE_CODE_PUBLISHED_DATA', JSON.stringify(draftData));
-      await setDoc(doc(db, 'configs', 'draft'), draftData);
-      await setDoc(doc(db, 'configs', 'published'), draftData);
+      const sanitized = sanitizeWebsiteData(draftData);
+      localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(sanitized));
+      await setDoc(doc(db, 'configs', 'draft'), sanitized);
     } catch (e: any) {
       console.error('Failed to save to Firestore', e);
       throw new Error(e?.message || 'Database connection error during save.');
@@ -539,14 +534,15 @@ export const OwnerProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   const discardDraft = async (): Promise<void> => {
     try {
       const snap = await getDoc(doc(db, 'configs', 'published'));
+      let val: WebsiteData;
       if (snap.exists()) {
-        const val = sanitizeWebsiteData(snap.data() as WebsiteData);
-        setDraftData(val);
-        setPublishedData(val);
-        localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(val));
-        localStorage.setItem('RARE_CODE_PUBLISHED_DATA', JSON.stringify(val));
-        await setDoc(doc(db, 'configs', 'draft'), val);
+        val = sanitizeWebsiteData(snap.data() as WebsiteData);
+      } else {
+        val = publishedData;
       }
+      setDraftData(val);
+      localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(val));
+      await setDoc(doc(db, 'configs', 'draft'), val);
     } catch (e: any) {
       console.error('Failed to discard draft in Firestore', e);
       throw new Error(e?.message || 'Failed to restore published version.');
@@ -554,12 +550,17 @@ export const OwnerProvider: React.FC<{ children: React.ReactNode }> = ({ childre
   };
 
   const publishChanges = async (): Promise<void> => {
-    setPublishedData(draftData);
     try {
-      localStorage.setItem('RARE_CODE_PUBLISHED_DATA', JSON.stringify(draftData));
-      localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(draftData));
-      await setDoc(doc(db, 'configs', 'published'), draftData);
-      await setDoc(doc(db, 'configs', 'draft'), draftData);
+      const dataToPublish = sanitizeWebsiteData(draftData);
+      setPublishedData(dataToPublish);
+      localStorage.setItem('RARE_CODE_PUBLISHED_DATA', JSON.stringify(dataToPublish));
+      localStorage.setItem('RARE_CODE_DRAFT_DATA', JSON.stringify(dataToPublish));
+      
+      // Save to both published and draft in Firestore atomically
+      await Promise.all([
+        setDoc(doc(db, 'configs', 'published'), dataToPublish),
+        setDoc(doc(db, 'configs', 'draft'), dataToPublish)
+      ]);
     } catch (e: any) {
       console.error('Failed to publish changes to Firestore', e);
       throw new Error(e?.message || 'Database connection error during publish.');

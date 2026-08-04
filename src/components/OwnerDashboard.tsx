@@ -5,7 +5,7 @@ import { LOGO_URL } from '../assets/logo';
 import { 
   X, Save, RotateCcw, Eye, EyeOff, Send, LogOut, Plus, Trash2, Edit3, 
   Layers, DollarSign, FileText, Globe, Palette, FormInput, Sparkles, 
-  ArrowUp, ArrowDown, Check, Link as LinkIcon, RefreshCw, MessageSquare, Phone, Mail, MapPin, Building2
+  ArrowUp, ArrowDown, Check, Link as LinkIcon, RefreshCw, MessageSquare, Phone, Mail, MapPin, Building2, Loader2
 } from 'lucide-react';
 
 export const OwnerDashboard: React.FC = () => {
@@ -49,38 +49,55 @@ export const OwnerDashboard: React.FC = () => {
   // FAQ editing
   const [editingFaq, setEditingFaq] = useState<FaqItem | null>(null);
 
+  // Async action loading states
+  const [isPublishing, setIsPublishing] = useState(false);
+  const [isSaving, setIsSaving] = useState(false);
+  const [isDiscarding, setIsDiscarding] = useState(false);
+
   if (!ownerDashboardOpen) return null;
 
   const showToast = (msg: string) => {
     setPublishNotification(msg);
-    setTimeout(() => setPublishNotification(null), 3500);
+    setTimeout(() => setPublishNotification(null), 4000);
   };
 
   const handlePublish = async () => {
+    if (isPublishing || isSaving || isDiscarding) return;
+    setIsPublishing(true);
     try {
       await publishChanges();
       showToast('🚀 Changes Saved & Published Permanently! All visitors on every device see updated content immediately.');
     } catch (err: any) {
-      showToast(`❌ Publish Failed: ${err?.message || 'Database error'}`);
+      showToast(`❌ Publish Failed: ${err?.message || 'Database connection error'}`);
+    } finally {
+      setIsPublishing(false);
     }
   };
 
   const handleSave = async () => {
+    if (isPublishing || isSaving || isDiscarding) return;
+    setIsSaving(true);
     try {
       await saveDraft();
-      showToast('💾 All Changes Saved Permanently to Database!');
+      showToast('💾 All Working Draft Changes Saved Permanently to Database!');
     } catch (err: any) {
-      showToast(`❌ Save Failed: ${err?.message || 'Database error'}`);
+      showToast(`❌ Save Failed: ${err?.message || 'Database connection error'}`);
+    } finally {
+      setIsSaving(false);
     }
   };
 
   const handleDiscard = async () => {
+    if (isPublishing || isSaving || isDiscarding) return;
     if (window.confirm('Discard current edits and reload from last published version?')) {
+      setIsDiscarding(true);
       try {
         await discardDraft();
         showToast('🔄 Restored from Live Database Version.');
       } catch (err: any) {
-        showToast(`❌ Discard Failed: ${err?.message || 'Database error'}`);
+        showToast(`❌ Discard Failed: ${err?.message || 'Database connection error'}`);
+      } finally {
+        setIsDiscarding(false);
       }
     }
   };
@@ -139,26 +156,46 @@ export const OwnerDashboard: React.FC = () => {
 
           <button
             onClick={handleSave}
-            className="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/5 border border-white/15 text-white hover:bg-white/10 transition-all flex items-center gap-1.5"
+            disabled={isSaving || isPublishing || isDiscarding}
+            className="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-white/5 border border-white/15 text-white hover:bg-white/10 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-1.5"
           >
-            <Save className="w-3.5 h-3.5 text-[#00F0FF]" />
-            <span>Save Draft</span>
+            {isSaving ? (
+              <Loader2 className="w-3.5 h-3.5 text-[#00F0FF] animate-spin" />
+            ) : (
+              <Save className="w-3.5 h-3.5 text-[#00F0FF]" />
+            )}
+            <span>{isSaving ? 'Saving...' : 'Save Draft'}</span>
           </button>
 
           <button
             onClick={handleDiscard}
-            className="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-amber-950/40 border border-amber-500/30 text-amber-300 hover:bg-amber-900/50 transition-all flex items-center gap-1.5"
+            disabled={isSaving || isPublishing || isDiscarding}
+            className="px-3.5 py-2 rounded-xl text-xs font-bold uppercase tracking-wider bg-amber-950/40 border border-amber-500/30 text-amber-300 hover:bg-amber-900/50 disabled:opacity-50 disabled:cursor-not-allowed transition-all flex items-center gap-1.5"
           >
-            <RotateCcw className="w-3.5 h-3.5" />
-            <span>Discard</span>
+            {isDiscarding ? (
+              <Loader2 className="w-3.5 h-3.5 text-amber-300 animate-spin" />
+            ) : (
+              <RotateCcw className="w-3.5 h-3.5" />
+            )}
+            <span>{isDiscarding ? 'Restoring...' : 'Discard'}</span>
           </button>
 
           <button
             onClick={handlePublish}
-            className="px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest bg-[#00F0FF] text-black shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:scale-105 transition-all flex items-center gap-2"
+            disabled={isSaving || isPublishing || isDiscarding}
+            className="px-5 py-2 rounded-xl text-xs font-black uppercase tracking-widest bg-[#00F0FF] text-black shadow-[0_0_20px_rgba(0,240,255,0.4)] hover:scale-105 active:scale-95 disabled:opacity-60 disabled:cursor-not-allowed disabled:hover:scale-100 transition-all flex items-center gap-2"
           >
-            <Send className="w-3.5 h-3.5 fill-black" />
-            <span>Publish Changes</span>
+            {isPublishing ? (
+              <>
+                <Loader2 className="w-4 h-4 text-black animate-spin" />
+                <span>Publishing...</span>
+              </>
+            ) : (
+              <>
+                <Send className="w-3.5 h-3.5 fill-black" />
+                <span>Publish Changes</span>
+              </>
+            )}
           </button>
 
           <button
