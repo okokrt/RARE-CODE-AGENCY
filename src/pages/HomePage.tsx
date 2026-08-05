@@ -1,5 +1,6 @@
 import React, { useState } from 'react';
 import { TypingEffect } from '../components/TypingEffect';
+import { HomePageSearchEngine } from '../components/HomePageSearchEngine';
 import { PricingCalculator } from '../components/PricingCalculator';
 import { useOwner } from '../context/OwnerContext';
 import { ServiceItem, PortfolioItem } from '../types';
@@ -90,6 +91,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           <p className="text-sm sm:text-base text-gray-400 max-w-2xl mx-auto leading-relaxed">
             {data.hero?.subheadline || 'From lightning-fast cloud kitchen portals and medical EHRs to custom ERP billing software and Android/iOS apps. Engineered for maximum speed, security, and exponential business scale.'}
           </p>
+
+          {/* HOME PAGE SEARCH ENGINE */}
+          <HomePageSearchEngine
+            onOpenWizard={onOpenWizard}
+            onOpenCategoriesModal={onOpenCategoriesModal}
+            onOpenPortfolioModal={onOpenPortfolioModal}
+            setActiveTab={setActiveTab}
+          />
 
           {/* Primary CTA Buttons */}
           <div className="flex flex-wrap items-center justify-center gap-4 pt-4">
