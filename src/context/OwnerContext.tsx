@@ -197,9 +197,9 @@ const DEFAULT_PACKAGES: PricingPlanItem[] = [
 
 const DEFAULT_WEBSITE_DATA: WebsiteData = {
   hero: {
-    badgeText: 'RARE CODE AGENCY • HIGH-PRECISION SOFTWARE ENGINEERING',
+    badgeText: 'ZACKROX • HIGH-PRECISION SOFTWARE ENGINEERING',
     titlePrefix: 'Architecting',
-    titleHighlight: 'Rare Digital Ecosystems',
+    titleHighlight: 'Zackrox Digital Ecosystems',
     titleSuffix: 'For Enterprises',
     subtitles: [
       'Engineered in 3-5 Days with Next.js & Server-Side Gemini AI',
@@ -224,25 +224,25 @@ const DEFAULT_WEBSITE_DATA: WebsiteData = {
   contact: {
     whatsappNumber: '+91 8979143560',
     whatsappRawNumber: '918979143560',
-    email: 'rarecodeagency@gmail.com',
+    email: 'contact@zackrox.com',
     address: 'Cyber Tech Tower, Sector 62, Noida / Gurgaon, India',
-    companyName: 'Rare Code Agency'
+    companyName: 'Zackrox'
   },
   seo: {
-    title: 'Rare Code Agency | High-Precision Software & Cybernetic Web Development',
+    title: 'Zackrox — High-Precision Software & Cybernetic Web Development',
     metaDescription: 'Architecting high-converting websites, custom ERP software, mobile apps, and Gemini AI solutions. Delivered in 3-15 days with 95+ Lighthouse speed.',
-    keywords: 'website development agency, custom software, ERP development, Gemini AI integration, mobile app development, Rare Code Agency',
-    ogTitle: 'Rare Code Agency - Architecting Rare Digital Ecosystems',
+    keywords: 'website development agency, custom software, ERP development, Gemini AI integration, mobile app development, Zackrox',
+    ogTitle: 'Zackrox — Architecting Digital Ecosystems',
     ogDescription: 'Premier software development agency specializing in ultra-fast web apps, custom ERP, and enterprise AI.',
     ogImage: 'https://images.unsplash.com/photo-1550751827-4bd374c3f58b?auto=format&fit=crop&w=1200&q=80',
     schemaMarkup: JSON.stringify({
       "@context": "https://schema.org",
       "@type": "SoftwareApplication",
-      "name": "Rare Code Agency",
+      "name": "Zackrox",
       "operatingSystem": "Web",
       "applicationCategory": "BusinessApplication"
     }, null, 2),
-    sitemapContent: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://rarecodeagency.com/</loc><priority>1.0</priority></url>\n</urlset>`
+    sitemapContent: `<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">\n  <url><loc>https://zackrox.com/</loc><priority>1.0</priority></url>\n</urlset>`
   },
   formConfig: {
     budgetRanges: [
@@ -294,6 +294,24 @@ const INACTIVITY_TIMEOUT_MS = 30 * 60 * 1000; // 30 minutes
 
 const sanitizeWebsiteData = (data: WebsiteData): WebsiteData => {
   if (!data) return DEFAULT_WEBSITE_DATA;
+
+  // Clean legacy brand string occurrences if any exist in stored data
+  try {
+    let rawJson = JSON.stringify(data);
+    if (rawJson.includes('Rare Code') || rawJson.includes('rarecode') || rawJson.includes('RARE CODE')) {
+      rawJson = rawJson
+        .replace(/Rare Code Agency/g, 'Zackrox')
+        .replace(/RARE CODE AGENCY/g, 'ZACKROX')
+        .replace(/Rare Code/g, 'Zackrox')
+        .replace(/RARE CODE/g, 'ZACKROX')
+        .replace(/rarecodeagency@gmail\.com/g, 'contact@zackrox.com')
+        .replace(/rarecodeagency\.com/g, 'zackrox.com');
+      data = JSON.parse(rawJson);
+    }
+  } catch (e) {
+    console.error('Error replacing legacy brand string in sanitizeWebsiteData', e);
+  }
+
   return {
     ...DEFAULT_WEBSITE_DATA,
     ...data,

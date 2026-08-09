@@ -9,7 +9,7 @@ interface FloatingWhatsAppProps {
 export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenWizard }) => {
   const [isOpen, setIsOpen] = useState(false);
 
-  const directWhatsAppUrl = `https://wa.me/${WHATSAPP_RAW_NUMBER}?text=${encodeURIComponent('Hello Rare Code Agency! I would like to inquire about building a custom website or software.')}`;
+  const directWhatsAppUrl = `https://wa.me/${WHATSAPP_RAW_NUMBER}?text=${encodeURIComponent('Hello Zackrox! I would like to inquire about building a custom website or software.')}`;
 
   return (
     <div className="fixed bottom-6 right-6 z-40 flex flex-col items-end gap-3 pointer-events-auto">
@@ -24,7 +24,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenWizard
                 <span className="absolute -bottom-0.5 -right-0.5 w-2.5 h-2.5 rounded-full bg-emerald-400 border-2 border-black" />
               </div>
               <div>
-                <div className="text-xs font-bold text-white">Rare Code Agency</div>
+                <div className="text-xs font-bold text-white">Zackrox</div>
                 <div className="text-[10px] text-emerald-400 font-mono">Online • Fast Response</div>
               </div>
             </div>
@@ -38,7 +38,7 @@ export const FloatingWhatsApp: React.FC<FloatingWhatsAppProps> = ({ onOpenWizard
 
           <div className="p-3 bg-slate-900/80 rounded-xl text-xs text-gray-300 space-y-1">
             <p className="font-semibold text-emerald-300">👋 Hi there!</p>
-            <p>How can Rare Code Agency assist your business today?</p>
+            <p>How can Zackrox assist your business today?</p>
           </div>
 
           <div className="space-y-2 pt-1">

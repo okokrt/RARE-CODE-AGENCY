@@ -39,7 +39,7 @@ export const Navbar: React.FC<NavbarProps> = ({
           <div className="relative w-10 h-10 sm:w-11 sm:h-11 rounded-xl overflow-hidden border border-[#00F0FF]/50 p-0.5 bg-black flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)] group-hover:scale-105 transition-transform duration-300 shrink-0">
             <img 
               src={data.theme?.logoUrl || LOGO_URL} 
-              alt="Rare Code Agency Logo" 
+              alt="Zackrox Logo" 
               className="w-full h-full object-contain bg-black rounded-lg"
               loading="eager"
               referrerPolicy="no-referrer"
@@ -49,8 +49,8 @@ export const Navbar: React.FC<NavbarProps> = ({
             />
           </div>
           <div>
-            <div className="text-base sm:text-xl font-extrabold tracking-tighter text-white uppercase flex items-center gap-1 group-hover:text-[#00F0FF] transition-colors leading-none">
-              {contact.companyName || 'RARE CODE'}<span className="text-[#00F0FF]">.</span>
+            <div className="text-base sm:text-xl font-extrabold tracking-tighter text-white flex items-center gap-1 group-hover:text-[#00F0FF] transition-colors leading-none">
+              {contact.companyName || 'Zackrox'}<span className="text-[#00F0FF]">.</span>
             </div>
             <div className="text-[9px] sm:text-[10px] font-mono tracking-widest text-white/50 uppercase mt-0.5">
               AGENCY • SOFTWARE
@@ -206,7 +206,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             <div className="w-9 h-9 rounded-lg border border-[#00F0FF]/50 p-0.5 bg-black flex items-center justify-center shrink-0">
               <img
                 src={data.theme?.logoUrl || LOGO_URL}
-                alt="Rare Code Agency Logo"
+                alt="Zackrox Logo"
                 className="w-full h-full object-contain bg-black rounded"
                 referrerPolicy="no-referrer"
                 onError={(e) => {
@@ -215,8 +215,8 @@ export const Navbar: React.FC<NavbarProps> = ({
               />
             </div>
             <div>
-              <div className="text-sm font-extrabold text-white tracking-tight uppercase">
-                {contact.companyName || 'RARE CODE'}<span className="text-[#00F0FF]">.</span>
+              <div className="text-sm font-extrabold text-white tracking-tight">
+                {contact.companyName || 'Zackrox'}<span className="text-[#00F0FF]">.</span>
               </div>
               <div className="text-[9px] font-mono text-cyan-400 uppercase tracking-wider">
                 Software & Web Development
@@ -335,7 +335,7 @@ export const Navbar: React.FC<NavbarProps> = ({
             </button>
 
             <a
-              href={`https://wa.me/${contact.whatsappRawNumber}?text=${encodeURIComponent('Hello Rare Code Agency! I would like to inquire about building a custom website/software project.')}`}
+              href={`https://wa.me/${contact.whatsappRawNumber}?text=${encodeURIComponent('Hello Zackrox! I would like to inquire about building a custom website/software project.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full py-3 rounded-xl text-center font-bold text-xs uppercase tracking-wider text-emerald-400 bg-emerald-950/40 border border-emerald-500/30 flex items-center justify-center gap-2"

@@ -49,7 +49,7 @@ export const OwnerLoginModal: React.FC = () => {
           <div className="relative w-16 h-16 mx-auto rounded-2xl bg-black border border-[#00F0FF]/50 p-1 shadow-[0_0_30px_rgba(0,240,255,0.5)] flex items-center justify-center overflow-hidden">
             <img 
               src={data.theme?.logoUrl || LOGO_URL} 
-              alt="Rare Code Agency Logo" 
+              alt="Zackrox Logo" 
               className="w-full h-full object-contain bg-black rounded-xl"
               referrerPolicy="no-referrer"
               onError={(e) => {
@@ -128,7 +128,7 @@ export const OwnerLoginModal: React.FC = () => {
 
         <div className="text-center pt-2 border-t border-white/10">
           <p className="text-[10px] font-mono text-gray-500 uppercase tracking-widest">
-            RARE CODE AGENCY • ENCRYPTED CONTROL PORTAL
+            ZACKROX • ENCRYPTED CONTROL PORTAL
           </p>
         </div>
 

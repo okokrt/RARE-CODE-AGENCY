@@ -56,7 +56,7 @@ export const CallbackModal: React.FC<CallbackModalProps> = ({ isOpen, onClose })
             </h3>
 
             <p className="text-xs text-gray-400">
-              Enter your details and a Rare Code Agency senior architect will call you directly.
+              Enter your details and a Zackrox senior architect will call you directly.
             </p>
 
             <div>

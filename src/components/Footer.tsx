@@ -74,7 +74,7 @@ export const Footer: React.FC<FooterProps> = ({
               READY TO SCALE YOUR DIGITAL PRESENCE?
             </div>
             <h3 className="text-2xl sm:text-3xl font-black text-white uppercase tracking-tight">
-              Transform Your Business With Rare Code
+              Transform Your Business With Zackrox
             </h3>
             <p className="text-xs text-gray-400 mt-1 max-w-xl">
               Get an instant AI project estimate, direct WhatsApp consultation, and pixel-perfect engineering.
@@ -91,7 +91,7 @@ export const Footer: React.FC<FooterProps> = ({
             </button>
 
             <a
-              href={`https://wa.me/${contact.whatsappRawNumber}?text=${encodeURIComponent('Hello Rare Code Agency! I would like to discuss my project requirements.')}`}
+              href={`https://wa.me/${contact.whatsappRawNumber}?text=${encodeURIComponent('Hello Zackrox! I would like to discuss my project requirements.')}`}
               target="_blank"
               rel="noopener noreferrer"
               className="px-5 py-3.5 rounded-full font-bold text-xs uppercase tracking-wider text-emerald-300 bg-emerald-950/60 border border-emerald-500/40 hover:border-emerald-400 flex items-center gap-2"
@@ -111,7 +111,7 @@ export const Footer: React.FC<FooterProps> = ({
               <div className="w-12 h-12 rounded-xl overflow-hidden border border-cyan-400/50 p-0.5 bg-black flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.3)] shrink-0">
                 <img 
                   src={data.theme?.logoUrl || LOGO_URL} 
-                  alt="Rare Code Agency Logo" 
+                  alt="Zackrox Logo" 
                   className="w-full h-full object-contain bg-black rounded-lg"
                   referrerPolicy="no-referrer"
                   onError={(e) => {
@@ -120,13 +120,13 @@ export const Footer: React.FC<FooterProps> = ({
                 />
               </div>
               <div>
-                <div className="text-lg font-black tracking-wider text-white">{contact.companyName.toUpperCase()}</div>
+                <div className="text-lg font-black tracking-wider text-white">{contact.companyName || 'Zackrox'}</div>
                 <div className="text-[10px] font-mono text-cyan-400">NEXT-GEN SOFTWARE & AI</div>
               </div>
             </div>
 
             <p className="text-xs text-gray-400 leading-relaxed max-w-sm">
-              Rare Code Agency engineers premium, high-converting websites, custom ERP/POS software, and native mobile apps designed for rapid market dominance.
+              Zackrox engineers premium, high-converting websites, custom ERP/POS software, and native mobile apps designed for rapid market dominance.
             </p>
 
             <div className="space-y-2 text-xs text-gray-300">

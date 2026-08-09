@@ -159,7 +159,7 @@ export const ProjectWizardModal: React.FC<ProjectWizardModalProps> = ({
       ? formData.requiredFeatures.map((f) => `- ${f}`).join('\n')
       : '- Custom High-Performance Core Architecture';
 
-    return `🚀 NEW PROJECT ENQUIRY – Rare Code Agency
+    return `🚀 NEW PROJECT ENQUIRY – Zackrox
 
 Customer Name: ${formData.customerName.trim() || 'Not Provided'}
 Business Name: ${formData.businessName.trim() || 'Not Provided'}

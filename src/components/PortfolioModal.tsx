@@ -87,7 +87,7 @@ export const PortfolioModal: React.FC<PortfolioModalProps> = ({
 
           <div className="pt-4 border-t border-cyan-500/20 flex flex-col sm:flex-row items-center justify-between gap-3">
             <a
-              href={`https://wa.me/${WHATSAPP_RAW_NUMBER}?text=${encodeURIComponent(`Hello Rare Code Agency! I saw your portfolio case study '${item.title}' and want a similar solution.`)}`}
+              href={`https://wa.me/${WHATSAPP_RAW_NUMBER}?text=${encodeURIComponent(`Hello Zackrox! I saw your portfolio case study '${item.title}' and want a similar solution.`)}`}
               target="_blank"
               rel="noopener noreferrer"
               className="w-full sm:w-auto px-6 py-3 rounded-xl font-bold text-xs text-black bg-emerald-400 hover:bg-emerald-300 shadow-[0_0_15px_rgba(16,185,129,0.4)] flex items-center justify-center gap-2"

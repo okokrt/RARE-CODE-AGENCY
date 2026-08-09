@@ -63,14 +63,14 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="inline-flex items-center gap-2.5 px-4 py-2 rounded-full bg-black/80 border border-[#00F0FF]/40 text-[#00F0FF] text-xs font-mono tracking-widest uppercase shadow-[0_0_20px_rgba(0,240,255,0.25)]">
             <img 
               src={data.theme?.logoUrl || LOGO_URL} 
-              alt="Rare Code Agency Logo" 
+              alt="Zackrox Logo" 
               className="w-5 h-5 rounded-md object-contain bg-black border border-[#00F0FF]/30"
               referrerPolicy="no-referrer"
               onError={(e) => {
                 (e.currentTarget as HTMLImageElement).src = LOGO_URL;
               }}
             />
-            <span>{data.contact.companyName.toUpperCase()} • HIGH-PRECISION SOFTWARE ENGINEERING</span>
+            <span>{(data.contact.companyName || 'Zackrox').toUpperCase()} • HIGH-PRECISION SOFTWARE ENGINEERING</span>
           </div>
 
           {/* Headline */}
@@ -78,7 +78,7 @@ export const HomePage: React.FC<HomePageProps> = ({
             {data.hero?.headline ? (
               <span dangerouslySetInnerHTML={{ __html: data.hero.headline }} />
             ) : (
-              <>Architecting <span className="text-gradient-cyan">Rare Digital Ecosystems</span> For Enterprises</>
+              <>Architecting <span className="text-gradient-cyan">Digital Ecosystems</span> For Enterprises</>
             )}
           </h1>
 
@@ -231,7 +231,7 @@ export const HomePage: React.FC<HomePageProps> = ({
           <div className="max-w-3xl space-y-4 mb-10 relative z-10">
             <div className="text-xs font-mono text-[#00F0FF] uppercase tracking-widest flex items-center gap-1.5">
               <Cpu className="w-4 h-4 text-[#00F0FF] animate-pulse" />
-              THE RARE CODE ADVANTAGE
+              THE ZACKROX ADVANTAGE
             </div>
             <h2 className="text-2xl sm:text-4xl font-black text-white uppercase tracking-tight">
               Why Enterprise Leaders Partner With Us

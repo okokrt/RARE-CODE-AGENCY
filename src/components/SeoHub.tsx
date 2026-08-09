@@ -16,12 +16,12 @@ export const SeoHub: React.FC = () => {
   const organizationSchema = {
     "@context": "https://schema.org",
     "@type": "SoftwareApplication",
-    "name": "Rare Code Agency",
+    "name": "Zackrox",
     "operatingSystem": "All",
     "applicationCategory": "DeveloperApplication",
-    "url": "https://rarecode.agency",
-    "logo": "https://rarecode.agency/logo.png",
-    "description": "Rare Code Agency is a premier software development agency specializing in custom websites, web applications, mobile apps, and enterprise AI software.",
+    "url": "https://zackrox.com",
+    "logo": "https://zackrox.com/logo.png",
+    "description": "Zackrox is a premier software development agency specializing in custom websites, web applications, mobile apps, and enterprise AI software.",
     "address": {
       "@type": "PostalAddress",
       "addressLocality": "Aligarh",
@@ -39,10 +39,10 @@ export const SeoHub: React.FC = () => {
   const localBusinessSchema = {
     "@context": "https://schema.org",
     "@type": "LocalBusiness",
-    "name": "Rare Code Agency - Website & Software Company Aligarh",
-    "image": "https://rarecode.agency/logo.png",
+    "name": "Zackrox — Website & Software Company Aligarh",
+    "image": "https://zackrox.com/logo.png",
     "telephone": "+918979143560",
-    "email": "contact@rarecode.agency",
+    "email": "contact@zackrox.com",
     "address": {
       "@type": "PostalAddress",
       "streetAddress": "Grand Trunk Road",
@@ -76,19 +76,19 @@ export const SeoHub: React.FC = () => {
   const sitemapXml = `<?xml version="1.0" encoding="UTF-8"?>
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">
   <url>
-    <loc>https://rarecode.agency/</loc>
+    <loc>https://zackrox.com/</loc>
     <lastmod>2026-08-02</lastmod>
     <changefreq>daily</changefreq>
     <priority>1.0</priority>
   </url>
   <url>
-    <loc>https://rarecode.agency/services</loc>
+    <loc>https://zackrox.com/services</loc>
     <lastmod>2026-08-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.9</priority>
   </url>
   <url>
-    <loc>https://rarecode.agency/pricing</loc>
+    <loc>https://zackrox.com/pricing</loc>
     <lastmod>2026-08-02</lastmod>
     <changefreq>weekly</changefreq>
     <priority>0.8</priority>
@@ -97,7 +97,7 @@ export const SeoHub: React.FC = () => {
 
   const robotsTxt = `User-agent: *
 Allow: /
-Sitemap: https://rarecode.agency/sitemap.xml`;
+Sitemap: https://zackrox.com/sitemap.xml`;
 
   return (
     <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12 space-y-12">
@@ -114,7 +114,7 @@ Sitemap: https://rarecode.agency/sitemap.xml`;
         </h1>
 
         <p className="text-gray-400 text-sm leading-relaxed">
-          Rare Code Agency websites come pre-packaged with 100/100 Lighthouse SEO architecture, structured JSON-LD schemas, Twitter card previews, and sitemap generation.
+          Zackrox websites come pre-packaged with 100/100 Lighthouse SEO architecture, structured JSON-LD schemas, Twitter card previews, and sitemap generation.
         </p>
       </div>
 
@@ -129,9 +129,9 @@ Sitemap: https://rarecode.agency/sitemap.xml`;
         </div>
 
         <div className="p-4 bg-slate-950 border border-slate-800 rounded-xl space-y-1">
-          <div className="text-xs font-mono text-cyan-400">https://rarecode.agency</div>
+          <div className="text-xs font-mono text-cyan-400">https://zackrox.com</div>
           <div className="text-lg font-bold text-cyan-300 hover:underline cursor-pointer">
-            Rare Code Agency | Website Development & Software Company Aligarh & India
+            Zackrox — Website Development & Software Company Aligarh & India
           </div>
           <div className="text-xs text-gray-400 leading-relaxed">
             Premier software development agency in Aligarh & Delhi NCR. Specializing in custom websites, cloud kitchen POS, doctor clinic portals, ERP software, and mobile apps. Get an instant quote.
@@ -227,11 +227,11 @@ Sitemap: https://rarecode.agency/sitemap.xml`;
       {/* SEO Natural Content Section for Search Engines */}
       <div className="p-8 bg-[#050b14] border border-cyan-500/20 rounded-2xl space-y-6 text-gray-300 text-sm leading-relaxed">
         <h2 className="text-2xl font-black text-white">
-          Why Rare Code Agency is the Top Website Development & Software Company in Aligarh and India
+          Why Zackrox is the Top Website Development & Software Company in Aligarh and India
         </h2>
 
         <p>
-          In today’s hyper-competitive digital economy, standard template websites no longer suffice. <strong className="text-cyan-300">Rare Code Agency</strong> provides bespoke custom website development, enterprise software, and mobile application engineering engineered from the ground up to drive high conversion rates and exponential return on investment.
+          In today’s hyper-competitive digital economy, standard template websites no longer suffice. <strong className="text-cyan-300">Zackrox</strong> provides bespoke custom website development, enterprise software, and mobile application engineering engineered from the ground up to drive high conversion rates and exponential return on investment.
         </p>
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-4 pt-2">

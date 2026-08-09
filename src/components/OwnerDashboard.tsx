@@ -119,7 +119,7 @@ export const OwnerDashboard: React.FC = () => {
           <div className="w-10 h-10 rounded-xl overflow-hidden border border-[#00F0FF]/50 p-0.5 bg-black flex items-center justify-center shadow-[0_0_15px_rgba(0,240,255,0.4)] shrink-0">
             <img 
               src={draftData.theme?.logoUrl || LOGO_URL} 
-              alt="Rare Code Agency Logo" 
+              alt="Zackrox Logo" 
               className="w-full h-full object-contain rounded-lg bg-black"
               referrerPolicy="no-referrer"
               onError={(e) => {
@@ -333,7 +333,7 @@ export const OwnerDashboard: React.FC = () => {
 
                       {e.phone && (
                         <a
-                          href={`https://wa.me/${e.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${e.name}! Thank you for reaching out to Rare Code Agency regarding your project enquiry.`)}`}
+                          href={`https://wa.me/${e.phone.replace(/[^0-9]/g, '')}?text=${encodeURIComponent(`Hello ${e.name}! Thank you for reaching out to Zackrox regarding your project enquiry.`)}`}
                           target="_blank"
                           rel="noopener noreferrer"
                           className="w-full py-2.5 rounded-xl bg-emerald-500/20 border border-emerald-500/40 text-emerald-400 hover:bg-emerald-500 hover:text-black transition-all font-bold text-xs flex items-center justify-center gap-2 mt-2"
@@ -1087,7 +1087,7 @@ export const OwnerDashboard: React.FC = () => {
                       type="button"
                       onClick={() => {
                         updateDraft(prev => ({ ...prev, theme: { ...prev.theme, logoUrl: LOGO_URL } }));
-                        showToast('Reset to official Rare Code Agency logo');
+                        showToast('Reset to official Zackrox logo');
                       }}
                       className="text-[10px] text-[#00F0FF] underline hover:text-white transition-colors"
                     >

@@ -61,7 +61,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     location: 'Aligarh, UP',
     avatarUrl: 'https://images.unsplash.com/photo-1622253692010-333f2da6031d?auto=format&fit=crop&w=200&q=80',
     rating: 5,
-    content: 'Rare Code Agency delivered our clinic website and patient appointment portal in just 5 days! Their team is exceptionally sharp. Patient bookings jumped by 240% in our first month.',
+    content: 'Zackrox delivered our clinic website and patient appointment portal in just 5 days! Their team is exceptionally sharp. Patient bookings jumped by 240% in our first month.',
     projectDelivered: 'Clinic Portal & Doctor Scheduling System'
   },
   {
@@ -71,7 +71,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     location: 'New Delhi, India',
     avatarUrl: 'https://images.unsplash.com/photo-1573496359142-b8d87734a5a2?auto=format&fit=crop&w=200&q=80',
     rating: 5,
-    content: 'The direct ordering website Rare Code Agency built for us eliminated huge Zomato/Swiggy commissions. The automated WhatsApp ordering system works like magic.',
+    content: 'The direct ordering website Zackrox built for us eliminated huge Zomato/Swiggy commissions. The automated WhatsApp ordering system works like magic.',
     projectDelivered: 'Cloud Kitchen D2C Web App & WhatsApp Order Sync'
   },
   {
@@ -81,7 +81,7 @@ export const TESTIMONIALS: TestimonialItem[] = [
     location: 'Noida / Gurgaon',
     avatarUrl: 'https://images.unsplash.com/photo-1560250097-0b93528c311a?auto=format&fit=crop&w=200&q=80',
     rating: 5,
-    content: 'If you want a futuristic, ultra-fast website that makes your company look like a billion dollars, hire Rare Code Agency. The dark theme and glowing animations impressed all our luxury clients.',
+    content: 'If you want a futuristic, ultra-fast website that makes your company look like a billion dollars, hire Zackrox. The dark theme and glowing animations impressed all our luxury clients.',
     projectDelivered: 'Real Estate Portal & 3D Floorplan Viewer'
   },
   {
@@ -91,14 +91,14 @@ export const TESTIMONIALS: TestimonialItem[] = [
     location: 'Bangalore, India',
     avatarUrl: 'https://images.unsplash.com/photo-1519085360753-af0119f7cbe7?auto=format&fit=crop&w=200&q=80',
     rating: 5,
-    content: 'We commissioned custom inventory & billing software from Rare Code Agency. Their code quality is pristine, documentation is thorough, and deployment was flawless.',
+    content: 'We commissioned custom inventory & billing software from Zackrox. Their code quality is pristine, documentation is thorough, and deployment was flawless.',
     projectDelivered: 'Custom ERP & Inventory Management Software'
   }
 ];
 
 export const FAQ_ITEMS: FaqItem[] = [
   {
-    question: 'How fast can Rare Code Agency build my website or software?',
+    question: 'How fast can Zackrox build my website or software?',
     answer: 'Standard business websites take 3-5 days. E-commerce & custom web applications take 5-9 days. Full-scale custom software and cross-platform mobile apps take 10-18 days. We work with intense speed without compromising pixel perfection.',
     category: 'Process'
   },
@@ -114,7 +114,7 @@ export const FAQ_ITEMS: FaqItem[] = [
   },
   {
     question: 'Are your websites mobile-responsive and SEO-optimized?',
-    answer: 'Every website engineered by Rare Code Agency achieves 95+ scores on Google Lighthouse. We build with mobile-first responsiveness (tested on iPhone, Android, iPad, Mac, Windows) and inject full Schema.org structured data, meta descriptions, and sitemaps.',
+    answer: 'Every website engineered by Zackrox achieves 95+ scores on Google Lighthouse. We build with mobile-first responsiveness (tested on iPhone, Android, iPad, Mac, Windows) and inject full Schema.org structured data, meta descriptions, and sitemaps.',
     category: 'Technical'
   },
   {

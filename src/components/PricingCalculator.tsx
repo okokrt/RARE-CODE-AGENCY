@@ -43,7 +43,7 @@ export const PricingCalculator: React.FC<PricingCalculatorProps> = ({
   const estimatedDays = Math.max(3, Math.min(20, Math.round(pagesCount * 0.8 + (includeAi ? 4 : 0) + (projectType === 'App' ? 5 : 2))));
 
   const handleSendEstimateToWhatsapp = () => {
-    const summary = `*RARE CODE AGENCY - ESTIMATE CALCULATION*\n\n🎯 *Project Type:* ${projectType}\n📊 *Scale:* ${scale}\n📄 *Pages/Views:* ${pagesCount}\n🤖 *AI Features:* ${includeAi ? 'Yes (Gemini API)' : 'No'}\n💳 *Payment Gateway:* ${includePayment ? 'Yes' : 'No'}\n📲 *WhatsApp Order Sync:* ${includeWhatsappOrder ? 'Yes' : 'No'}\n🛠️ *Maintenance:* ${maintenanceMonths} Months Free\n\n💰 *Estimated Investment:* ₹${estimatedInr.toLocaleString('en-IN')} (~$${estimatedUsd} USD)\n⏱️ *Estimated Delivery:* ${estimatedDays} Business Days\n\n_Generated via Rare Code Pricing Engine_`;
+    const summary = `*ZACKROX - ESTIMATE CALCULATION*\n\n🎯 *Project Type:* ${projectType}\n📊 *Scale:* ${scale}\n📄 *Pages/Views:* ${pagesCount}\n🤖 *AI Features:* ${includeAi ? 'Yes (Gemini API)' : 'No'}\n💳 *Payment Gateway:* ${includePayment ? 'Yes' : 'No'}\n📲 *WhatsApp Order Sync:* ${includeWhatsappOrder ? 'Yes' : 'No'}\n🛠️ *Maintenance:* ${maintenanceMonths} Months Free\n\n💰 *Estimated Investment:* ₹${estimatedInr.toLocaleString('en-IN')} (~$${estimatedUsd} USD)\n⏱️ *Estimated Delivery:* ${estimatedDays} Business Days\n\n_Generated via Zackrox Pricing Engine_`;
     
     window.open(`https://wa.me/${contact.whatsappRawNumber}?text=${encodeURIComponent(summary)}`, '_blank');
   };

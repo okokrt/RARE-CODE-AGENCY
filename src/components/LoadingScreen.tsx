@@ -14,7 +14,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       { p: 25, msg: 'Loading Cybernetic Assets...' },
       { p: 55, msg: 'Establishing Quantum Enclave Connection...' },
       { p: 85, msg: 'Optimizing 50+ Web & Software Categories...' },
-      { p: 100, msg: 'Rare Code Agency Core Operational.' }
+      { p: 100, msg: 'Zackrox Core Operational.' }
     ];
 
     let current = 0;
@@ -41,7 +41,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
         <div className="relative w-full h-full rounded-2xl border-2 border-cyan-400 p-1 bg-black shadow-[0_0_30px_rgba(0,240,255,0.4)] flex items-center justify-center overflow-hidden">
           <img 
             src={LOGO_URL} 
-            alt="Rare Code Agency Logo" 
+            alt="Zackrox Logo" 
             className="w-full h-full object-contain rounded-xl bg-black animate-pulse"
             referrerPolicy="no-referrer"
             onError={(e) => {
@@ -52,8 +52,7 @@ export const LoadingScreen: React.FC<LoadingScreenProps> = ({ onComplete }) => {
       </div>
 
       <div className="text-2xl font-black tracking-widest text-white mb-2 flex items-center gap-2">
-        RARE CODE
-        <span className="text-cyan-400">AGENCY</span>
+        ZACKROX
       </div>
 
       <div className="text-xs font-mono text-cyan-400/80 mb-8 tracking-wider">
